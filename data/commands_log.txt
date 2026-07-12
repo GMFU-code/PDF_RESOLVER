@@ -1,0 +1,61 @@
+=== Command Log ===
+Date: 2026-07-11
+Project: PDF_RAG_Processor
+
+=== Session 1: 项目结构扫描 ===
+
+Command 1: ls data/
+Purpose: 查看 data/ 下已有的 PDF 文件
+Result: 发现 10.1_Cortex-M3权威指南(中文参考).pdf
+
+Command 2: find . -not -path './.git/*' -not -path './node_modules/*' ...
+Purpose: 扫描整个项目目录结构
+Result: 见上方项目结构树
+
+=== 后续计划 ===
+（待补充）
+
+=== Session 2: 文档识别模块 (Stage 0) ===
+
+Command 3: python --version && pip install pymupdf
+Purpose: 检查 Python 版本并安装 PyMuPDF
+Result: Python 3.11.9, PyMuPDF 1.28.0 (已存在)
+
+Command 4: 编写 parser/0_document.py
+Purpose: 实现文档识别模块
+- 定义了 8 个 dataclass: DocumentInfo, BasicInfo, PDFMetadata, PageProfile,
+  StructureProfile, ContentProfile, IntegrityProfile, ProcessingProfile, ProcessingStatus
+- 核心函数: extract_basic_info, extract_pdf_metadata, extract_page_profile,
+  extract_structure_profile, extract_content_profile, check_integrity,
+  process_document, save_document_info, load_document_info
+- CLI 入口: python parser/0_document.py <pdf_path>
+- 输出: data/<doc_id>/document_info.json
+
+Command 5: 编写 test_0_document.py
+Purpose: 文档识别模块端到端测试
+- 测试 process_document 全部 7 个步骤
+- 验证所有 Profile 字段合理性
+- 验证 JSON 持久化和回读
+
+Command 6: python test_0_document.py
+Purpose: 运行文档识别测试
+Result: 全部通过 ✅
+- doc_id: 5b81c10e16dbc2a03db26867a45e30ee
+- 页面: 298页, 296K字符, 221K估算Token
+- 语言: zh (中文占45.3%)
+- 目录: 4层, 312条目, 26章节
+- 图片页: 101, 表格页(粗): 45
+- 数字原生: True, 验证通过: True
+- 处理耗时: 855ms
+- JSON输出: data/5b81c10e16dbc2a03db26867a45e30ee/document_info.json
+
+Command 7: 编写 data/tools_installed.md
+Purpose: 记录已安装工具及用途
+
+=== Session 3: 创建 tests/ 目录 ===
+
+Command 8: mkdir tests/ && mv test_0_document.py tests/
+Purpose: 将所有测试文件集中到 tests/ 目录下
+Result: tests/test_0_document.py (已更新导入路径)
+
+
